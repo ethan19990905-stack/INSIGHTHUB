@@ -2,6 +2,25 @@
 
 macOS-first Electron app for extracting Xiaohongshu note knowledge from author text, optional article images, comments, and optional video speech transcripts.
 
+## Quick Start
+
+### Option 1: Download Installer (Recommended for Users)
+
+1. Go to the [Releases](https://github.com/ethan19990905-stack/INSIGHTHUB/releases) page and download the latest `InsightHub-*-arm64.dmg` (for Apple Silicon Macs).
+2. Open the `.dmg` file and drag **InsightHub** into your **Applications** folder.
+3. Launch InsightHub from Applications. (If macOS shows an unidentified-developer prompt on first launch, right-click the app → **Open**, or allow it in **System Settings → Privacy & Security**.)
+
+### Option 2: Run from Source (For Developers)
+
+```bash
+git clone https://github.com/ethan19990905-stack/INSIGHTHUB.git
+cd INSIGHTHUB
+npm install
+npm start
+```
+
+> **Note:** Optional features such as Bilibili track muxing (`ffmpeg`), local speech transcription (SenseVoice / Whisper MLX), and local Qwen translation require additional setup described below.
+
 ## Bilibili Media Download
 
 The Bilibili workspace includes an independent media downloader. Open a
