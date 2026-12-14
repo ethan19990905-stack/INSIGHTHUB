@@ -1,0 +1,19 @@
+{
+  "name": "insighthub",
+  "version": "0.6.0",
+  "description": "InsightHub",
+  "main": "main.js",
+  "scripts": {
+    "package:mac": "node scripts/package-macos-dmg.js",
+    "start": "electron .",
+    "test": "node tests/run-tests.js",
+    "test:local-media": "node tests/local-media-tests.js",
+    "test:translation": "node tests/translation-tests.js",
+    "translate": "node scripts/translate-txt.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^43.1.1"
+  }
+}

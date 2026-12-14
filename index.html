@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>InsightHub</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body class="home-mode">
+  <main class="app">
+    <section class="start-page" id="startPage" aria-label="打开网页">
+      <button
+        class="atom-mark intro-atom"
+        id="resumeLastPageIntroButton"
+        type="button"
+        aria-label="暂无上一次打开的网页"
+        title="暂无上一次打开的网页"
+        disabled
+      >
+        <span class="atom-nucleus"></span>
+        <span class="atom-orbit atom-orbit-a"><i></i></span>
+        <span class="atom-orbit atom-orbit-b"><i></i></span>
+        <span class="atom-orbit atom-orbit-c"><i></i></span>
+      </button>
+
+      <form class="start-form" id="startForm">
+        <label class="visually-hidden" for="startAddressInput">网页地址</label>
+        <button
+          class="start-brand-button"
+          id="resumeLastPageButton"
+          type="button"
+          aria-label="暂无上一次打开的网页"
+          title="暂无上一次打开的网页"
+          disabled
+        >
+          <span class="atom-mark start-brand-mark" aria-hidden="true">
+            <span class="atom-nucleus"></span>
+            <span class="atom-orbit atom-orbit-a"><i></i></span>
+            <span class="atom-orbit atom-orbit-b"><i></i></span>
+            <span class="atom-orbit atom-orbit-c"><i></i></span>
+          </span>
+        </button>
+        <input
+          class="start-address-input"
+          id="startAddressInput"
+          type="text"
+          placeholder="粘贴网址…"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          autofocus
+        />
+        <button
+          class="start-submit-button"
+          id="startSubmitButton"
+          type="submit"
+          aria-label="打开网址"
+          title="打开网址"
+          aria-hidden="true"
+          disabled
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M10 15V5M10 5 6.5 8.5M10 5l3.5 3.5" />
+          </svg>
+        </button>
+        <span class="start-loading-indicator" aria-hidden="true"></span>
+      </form>
+      <p class="start-message" id="startMessage" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <header class="toolbar browser-ui">
+      <button
+        class="home-button"
+        id="homeButton"
+        type="button"
+        aria-label="返回首页"
+        title="返回首页"
+      >
+        <span aria-hidden="true">⌂</span>
+      </button>
+
+      <nav class="navigation-controls" aria-label="网页导航">
+        <button
+          class="navigation-button"
+          id="backButton"
+          type="button"
+          aria-label="后退"
+          title="后退"
+          disabled
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M11.8 4.2 6 10l5.8 5.8M6.4 10h8.8" />
+          </svg>
+        </button>
+        <button
+          class="navigation-button"
+          id="forwardButton"
+          type="button"
+          aria-label="前进"
+          title="前进"
+          disabled
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="m8.2 4.2 5.8 5.8-5.8 5.8M13.6 10H4.8" />
+          </svg>
+        </button>
+        <button
+          class="navigation-button"
+          id="reloadButton"
+          type="button"
+          aria-label="刷新"
+          title="刷新"
+          disabled
+        >
+          <svg viewBox="0 0 20 20" aria-hidden="true">
+            <path d="M15.7 7.2V3.8l-1.5 1.5A6.5 6.5 0 1 0 16.4 12" />
+            <path d="M11.8 7.2h3.9" />
+          </svg>
+        </button>
+      </nav>
+
+      <button
+        class="panel-toggle-button"
+        id="analysisPanelToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="analysisPanel"
+        aria-label="Expand analysis panel"
+        title="Expand analysis panel"
+      >
+        <span aria-hidden="true"></span>
+      </button>
+
+      <form class="address-form" id="addressForm">
+        <input
+          class="address-input"
+          id="addressInput"
+          type="text"
+          value=""
+          placeholder="输入网页地址"
+          autocomplete="off"
+          spellcheck="false"
+        />
+
+        <button
+          class="toolbar-button"
+          id="openButton"
+          type="submit"
+        >
+          Open
+        </button>
+
+        <button
+          class="secondary-button history-button"
+          id="historyButton"
+          type="button"
+          aria-expanded="false"
+          aria-controls="historyMenu"
+        >
+          History
+        </button>
+
+        <div class="history-menu" id="historyMenu" hidden>
+          <div class="history-menu-header">
+            <strong>Browsing History</strong>
+            <button
+              class="history-close-button"
+              id="historyCloseButton"
+              type="button"
+              aria-label="Close history"
+              title="Close history"
+            >
+              ×
+            </button>
+          </div>
+
+          <div class="history-controls">
+            <label>
+              Date
+              <input id="historyDateInput" type="date" />
+            </label>
+            <button
+              class="secondary-button"
+              id="clearHistoryDateButton"
+              type="button"
+            >
+              Clear Date
+            </button>
+            <button
+              class="secondary-button danger-button"
+              id="clearAllHistoryButton"
+              type="button"
+            >
+              Clear All
+            </button>
+          </div>
+
+          <div class="history-status" id="historyStatus"></div>
+          <div class="history-list" id="historyList"></div>
+        </div>
+      </form>
+    </header>
+
+    <section class="browser-shell browser-ui">
+      <div class="browser-area" id="browserArea">
+        <div class="browser-placeholder">
+          <h1>正在打开网页</h1>
+          <p>请稍候……</p>
+        </div>
+      </div>
+    </section>
+
+    <aside class="analysis-panel browser-ui collapsed" id="analysisPanel">
+      <div class="analysis-panel-content" id="analysisPanelContent">
+        <div class="analysis-header">
+          <div>
+            <h2>InsightHub Analysis</h2>
+            <p id="analysisStateText">Ready</p>
+          </div>
+        </div>
+
+        <div class="platform-switch" role="radiogroup" aria-label="Content platform">
+          <button
+            class="platform-option active"
+            data-platform="xiaohongshu"
+            type="button"
+            role="radio"
+            aria-checked="true"
+          >
+            小红书
+          </button>
+          <button
+            class="platform-option"
+            data-platform="bilibili"
+            type="button"
+            role="radio"
+            aria-checked="false"
+          >
+            Bilibili
+          </button>
+          <button class="platform-option" data-platform="local" type="button" role="radio" aria-checked="false">本地音视频</button>
+          <span class="platform-detection" id="platformDetection">已识别：小红书</span>
+        </div>
+
+        <section id="localMediaPanel" class="local-media-panel" hidden aria-label="本地音视频转文字">
+          <h3>本地音视频转文字</h3>
+          <button id="localMediaDropZone" class="local-media-drop-zone" type="button">
+            拖拽视频或音频到这里<br><span>或点击选择文件 · 一次处理一个文件</span>
+          </button>
+          <p class="local-media-hint">支持 MP4、MOV、MKV、WebM、AVI、M4V、MP3、WAV、M4A、FLAC、AAC、OGG、Opus、AIFF。识别模型沿用下方设置，修改后请保存。</p>
+          <p id="localMediaFile"></p>
+          <div class="analysis-actions">
+            <button id="localMediaStart" class="primary-button" type="button" disabled>开始转写</button>
+            <button id="localMediaCancel" class="secondary-button" type="button" disabled>取消</button>
+          </div>
+          <p id="localMediaStatus" role="status" aria-live="polite">请选择文件。</p>
+          <progress id="localMediaProgress" max="1" hidden aria-label="转写进度"></progress>
+          <div class="analysis-actions">
+            <button id="localMediaCopy" class="secondary-button" type="button" disabled>复制全文</button>
+            <button id="localMediaTxt" class="secondary-button" type="button" disabled>导出 TXT</button>
+            <button id="localMediaWord" class="secondary-button" type="button" disabled>导出 Word</button>
+          </div>
+          <pre id="localMediaText" class="report-output">暂无转写文字。</pre>
+          <details id="localMediaSegments" hidden><summary>查看时间戳分段</summary><pre id="localMediaSegmentText" class="report-output"></pre></details>
+        </section>
+
+        <section
+          class="media-selection-panel bilibili-download-panel"
+          id="bilibiliDownloadPanel"
+          hidden
+        >
+          <div class="media-selection-header">
+            <div>
+              <h3>Bilibili 媒体下载</h3>
+              <p id="bilibiliDownloadStatus">扫描当前页面后选择视频轨和音频轨。</p>
+            </div>
+            <button
+              class="secondary-button"
+              id="scanBilibiliMediaButton"
+              type="button"
+            >
+              扫描资源
+            </button>
+          </div>
+
+          <div id="bilibiliDownloadChoices" hidden>
+            <div class="media-candidate-group">
+              <strong>选择视频轨</strong>
+              <span class="media-candidate-hint">选择清晰度、编码和帧率</span>
+              <div
+                class="media-candidate-list compact"
+                id="bilibiliVideoCandidateList"
+              ></div>
+            </div>
+
+            <div class="media-candidate-group">
+              <strong>选择音频轨</strong>
+              <span class="media-candidate-hint" id="bilibiliAudioHint">
+                选择要与视频无损合并的音轨
+              </span>
+              <div
+                class="media-candidate-list compact"
+                id="bilibiliAudioCandidateList"
+              ></div>
+            </div>
+          </div>
+
+          <div
+            class="bilibili-download-summary"
+            id="bilibiliDownloadSummary"
+            hidden
+          ></div>
+          <div
+            class="bilibili-download-progress"
+            id="bilibiliDownloadProgress"
+            hidden
+          >
+            <span data-download-stage="download">下载轨道</span>
+            <span data-download-stage="merge">合并</span>
+            <span data-download-stage="save">保存</span>
+          </div>
+          <div class="media-selection-error" id="bilibiliDownloadError"></div>
+          <div class="bilibili-download-actions">
+            <button
+              class="primary-button"
+              id="startBilibiliDownloadButton"
+              type="button"
+              disabled
+            >
+              合并并保存到本地
+            </button>
+            <button
+              class="secondary-button"
+              id="cancelBilibiliDownloadButton"
+              type="button"
+              disabled
+            >
+              取消下载
+            </button>
+          </div>
+        </section>
+
+        <div class="bilibili-analysis-heading" id="bilibiliAnalysisHeading" hidden>
+          <strong>视频内容分析</strong>
+          <span>转写会单独缓存音频；切换识别模型不需要重新下载。</span>
+        </div>
+
+        <div class="analysis-actions">
+          <button class="primary-button" id="analyzeButton" type="button">
+            Analyze Note
+          </button>
+          <button
+            class="secondary-button"
+            id="cancelButton"
+            type="button"
+            disabled
+          >
+            Cancel
+          </button>
+        </div>
+
+        <section class="media-selection-panel" id="mediaSelectionPanel" hidden>
+          <div class="media-selection-header">
+            <div>
+              <h3>选择音频轨</h3>
+              <p id="mediaSelectionStatus">正在读取候选资源……</p>
+            </div>
+            <button class="secondary-button" id="refreshMediaButton" type="button">
+              刷新
+            </button>
+          </div>
+
+          <div class="media-candidate-group">
+            <strong>选择音频轨</strong>
+            <span class="media-candidate-hint">选择要下载并用于转写的音轨</span>
+            <div class="media-candidate-list compact" id="mediaCandidateList"></div>
+          </div>
+
+          <label class="retain-media-label">
+            <input id="retainMediaFileInput" type="checkbox" />
+            保留媒体文件
+          </label>
+
+          <div class="media-selection-error" id="mediaSelectionError"></div>
+          <button class="primary-button media-confirm-button" id="confirmMediaButton" type="button">
+            下载并转写
+          </button>
+        </section>
+
+        <section class="progress-section" id="progressSection">
+          <button
+            class="progress-toggle"
+            id="progressToggle"
+            type="button"
+            aria-expanded="true"
+            aria-controls="progressList"
+          >
+            <span class="progress-toggle-title">Analysis Steps</span>
+            <span class="progress-toggle-summary" id="progressToggleSummary">
+              8 pending
+            </span>
+            <span class="progress-toggle-icon" aria-hidden="true"></span>
+          </button>
+
+          <div class="progress-list" id="progressList">
+            <div class="progress-row" data-step="author">
+              <span>Author content</span>
+              <strong>Pending</strong>
+            </div>
+            <div class="progress-row" data-step="audio">
+              <span>Audio download</span>
+              <strong>Pending</strong>
+            </div>
+            <div class="progress-row" data-step="video">
+              <span>Speech recognition</span>
+              <strong>Pending</strong>
+            </div>
+            <div class="progress-row" data-step="translation" hidden>
+              <span>Translation</span>
+              <strong>Pending</strong>
+            </div>
+            <div class="progress-row" data-step="images">
+              <span>Images</span>
+              <strong>Pending</strong>
+            </div>
+            <div class="progress-row" data-step="ocr">
+              <span>OCR</span>
+              <strong>Pending</strong>
+            </div>
+            <div class="progress-row" data-step="comments">
+              <span>Comments</span>
+              <strong>Pending</strong>
+            </div>
+            <div class="progress-row" data-step="ai">
+              <span>AI analysis</span>
+              <strong>Pending</strong>
+            </div>
+            <div class="progress-row" data-step="report">
+              <span>Report</span>
+              <strong>Pending</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <details id="analysisSettingsDetails">
+            <summary id="analysisSettingsSummary">AI Provider</summary>
+            <label>
+              Provider
+              <select id="providerInput">
+                <option value="deepseek">DeepSeek</option>
+                <option value="openai">ChatGPT / OpenAI</option>
+                <option value="qwen">通义千问 / Qwen</option>
+                <option value="gemini">Gemini</option>
+                <option value="custom">Custom OpenAI-compatible</option>
+              </select>
+            </label>
+            <label>
+              Base URL
+              <input id="baseUrlInput" type="text" spellcheck="false" />
+            </label>
+            <label>
+              API Key
+              <input
+                id="apiKeyInput"
+                type="password"
+                placeholder="Leave blank to keep saved key"
+                spellcheck="false"
+              />
+            </label>
+            <label>
+              Model
+              <input
+                id="modelInput"
+                type="text"
+                list="modelOptions"
+                spellcheck="false"
+              />
+              <datalist id="modelOptions"></datalist>
+            </label>
+            <label class="checkbox-label">
+              <input id="finalAiAnalysisEnabledInput" type="checkbox" />
+              Enable final AI analysis API call
+            </label>
+            <div class="settings-grid">
+              <label>
+                Temperature
+                <input id="temperatureInput" type="number" step="0.1" min="0" max="2" />
+              </label>
+              <label>
+                Max tokens
+                <input id="maxTokensInput" type="number" min="256" />
+              </label>
+            </div>
+            <label class="checkbox-label">
+              <input id="commentCollectionEnabledInput" type="checkbox" />
+              Enable comment text extraction
+            </label>
+            <label class="checkbox-label">
+              <input id="imageRecognitionEnabledInput" type="checkbox" />
+              Enable article image recognition
+            </label>
+            <div class="image-ai-settings" id="imageAiSettings">
+              <label>
+                Image AI Provider
+                <select id="imageProviderInput">
+                  <option value="qwen">通义千问 / Qwen</option>
+                  <option value="gemini">Gemini</option>
+                  <option value="openai">ChatGPT / OpenAI</option>
+                  <option value="custom">Custom OpenAI-compatible</option>
+                </select>
+              </label>
+              <label>
+                Image Base URL
+                <input id="imageBaseUrlInput" type="text" spellcheck="false" />
+              </label>
+              <label>
+                Image API Key
+                <input
+                  id="imageApiKeyInput"
+                  type="password"
+                  placeholder="Leave blank to keep saved image key"
+                  spellcheck="false"
+                />
+              </label>
+              <label>
+                Image Model
+                <input
+                  id="imageModelInput"
+                  type="text"
+                  list="imageModelOptions"
+                  spellcheck="false"
+                />
+                <datalist id="imageModelOptions"></datalist>
+              </label>
+            </div>
+            <label class="checkbox-label" id="videoTranscriptionEnabledLabel">
+              <input id="videoTranscriptionEnabledInput" type="checkbox" />
+              Enable video speech transcription
+            </label>
+            <div class="video-transcription-settings" id="videoTranscriptionSettings">
+              <label>
+                Transcription Engine
+                <select id="videoTranscriptionEngineInput">
+                  <option value="sensevoice">SenseVoice - default</option>
+                  <option value="whisper">Whisper MLX</option>
+                </select>
+              </label>
+              <div class="sensevoice-settings" id="senseVoiceSettings">
+                <label>
+                  SenseVoice Python Path
+                  <input
+                    id="senseVoicePythonPathInput"
+                    type="text"
+                    placeholder=".venv-sensevoice/bin/python"
+                    spellcheck="false"
+                  />
+                </label>
+                <label>
+                  SenseVoice Model
+                  <select id="senseVoiceModelPathInput">
+                    <option value="iic/SenseVoiceSmall">SenseVoiceSmall - default</option>
+                    <option value="__custom__">Custom model path...</option>
+                  </select>
+                </label>
+                <label id="senseVoiceCustomModelPathLabel">
+                  Custom SenseVoice Model Path
+                  <input
+                    id="senseVoiceCustomModelPathInput"
+                    type="text"
+                    placeholder="Local path or model repo"
+                    spellcheck="false"
+                  />
+                </label>
+                <label>
+                  SenseVoice Device
+                  <select id="senseVoiceDeviceInput">
+                    <option value="cpu">CPU - most compatible</option>
+                    <option value="mps">Apple GPU / MPS</option>
+                    <option value="cuda:0">NVIDIA CUDA GPU 0</option>
+                    <option value="cuda">NVIDIA CUDA default</option>
+                    <option value="__custom__">Custom device...</option>
+                  </select>
+                </label>
+                <label id="senseVoiceCustomDeviceLabel">
+                  Custom SenseVoice Device
+                  <input
+                    id="senseVoiceCustomDeviceInput"
+                    type="text"
+                    placeholder="cuda:1"
+                    spellcheck="false"
+                  />
+                </label>
+              </div>
+              <div class="whisper-settings" id="whisperSettings">
+                <label>
+                  Whisper Python Path
+                  <input
+                    id="whisperPythonPathInput"
+                    type="text"
+                    placeholder=".venv-whisper/bin/python"
+                    spellcheck="false"
+                  />
+                </label>
+                <label>
+                  Whisper Model
+                  <select id="whisperModelPathInput">
+                    <option value="mlx-community/whisper-tiny-mlx">Tiny - fastest, lowest accuracy</option>
+                    <option value="mlx-community/whisper-base-mlx">Base - fast</option>
+                    <option value="mlx-community/whisper-small-mlx">Small - balanced speed</option>
+                    <option value="mlx-community/whisper-medium-mlx">Medium - recommended</option>
+                    <option value="mlx-community/whisper-large-v3-mlx">Large v3 - highest accuracy</option>
+                    <option value="__custom__">Custom model path...</option>
+                  </select>
+                </label>
+                <label id="whisperCustomModelPathLabel">
+                  Custom Whisper Model Path
+                  <input
+                    id="whisperCustomModelPathInput"
+                    type="text"
+                    placeholder="Local path or Hugging Face repo"
+                    spellcheck="false"
+                  />
+                </label>
+              </div>
+              <label>
+                Language
+                <select
+                  id="whisperLanguageInput"
+                >
+                  <option value="">Auto detect</option>
+                  <option value="zh">中文 / Chinese</option>
+                  <option value="yue">粤语 / Cantonese</option>
+                  <option value="en">英语 / English</option>
+                  <option value="ja">日语 / Japanese</option>
+                  <option value="ko">韩语 / Korean</option>
+                  <option value="es">西班牙语 / Spanish</option>
+                  <option value="fr">法语 / French</option>
+                  <option value="de">德语 / German</option>
+                  <option value="it">意大利语 / Italian</option>
+                  <option value="pt">葡萄牙语 / Portuguese</option>
+                  <option value="ru">俄语 / Russian</option>
+                  <option value="ar">阿拉伯语 / Arabic</option>
+                  <option value="hi">印地语 / Hindi</option>
+                  <option value="bn">孟加拉语 / Bengali</option>
+                  <option value="id">印尼语 / Indonesian</option>
+                  <option value="vi">越南语 / Vietnamese</option>
+                  <option value="th">泰语 / Thai</option>
+                  <option value="tr">土耳其语 / Turkish</option>
+                  <option value="nl">荷兰语 / Dutch</option>
+                  <option value="pl">波兰语 / Polish</option>
+                  <option value="uk">乌克兰语 / Ukrainian</option>
+                  <option value="sv">瑞典语 / Swedish</option>
+                  <option value="da">丹麦语 / Danish</option>
+                  <option value="no">挪威语 / Norwegian</option>
+                  <option value="fi">芬兰语 / Finnish</option>
+                  <option value="el">希腊语 / Greek</option>
+                  <option value="he">希伯来语 / Hebrew</option>
+                  <option value="fa">波斯语 / Persian</option>
+                  <option value="ur">乌尔都语 / Urdu</option>
+                  <option value="ms">马来语 / Malay</option>
+                </select>
+              </label>
+              <label class="transcript-export-folder-setting">
+                Word Transcript Export Folder
+                <div class="settings-input-action-row">
+                  <input
+                    id="bilibiliTranscriptExportDirectoryInput"
+                    type="text"
+                    placeholder="Choose a folder for one-click Word exports"
+                    readonly
+                    spellcheck="false"
+                  />
+                  <button
+                    class="secondary-button"
+                    id="chooseBilibiliTranscriptExportDirectoryButton"
+                    type="button"
+                  >
+                    Choose
+                  </button>
+                </div>
+                <small>Save settings after choosing. Word transcripts will be written here without another prompt.</small>
+              </label>
+              <section class="translation-settings-section" aria-labelledby="translationSettingsTitle">
+                <div class="translation-settings-header">
+                  <div>
+                    <strong id="translationSettingsTitle">Transcript Translation</strong>
+                    <span>Translate the English transcript after speech recognition.</span>
+                  </div>
+                  <label class="checkbox-label translation-toggle-label">
+                    <input id="translationEnabledInput" type="checkbox" />
+                    Enable
+                  </label>
+                </div>
+                <div class="translation-settings" id="translationSettings">
+                  <fieldset class="translation-method-fieldset">
+                    <legend>Translation Method</legend>
+                    <div class="translation-method-switch" role="radiogroup" aria-label="Translation method">
+                      <label class="translation-method-option">
+                        <input
+                          id="translationProviderLocalInput"
+                          name="translationProvider"
+                          type="radio"
+                          value="local_qwen"
+                          checked
+                        />
+                        <span>
+                          <strong>Local Model</strong>
+                          <small>Private · runs on this Mac</small>
+                        </span>
+                      </label>
+                      <label class="translation-method-option">
+                        <input
+                          id="translationProviderApiInput"
+                          name="translationProvider"
+                          type="radio"
+                          value="openai_compatible"
+                        />
+                        <span>
+                          <strong>Cloud API</strong>
+                          <small>DeepSeek, Qwen, OpenAI…</small>
+                        </span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <div class="local-translation-settings" id="localTranslationSettings">
+                    <label>
+                      Local Translation Model
+                      <input
+                        id="translationLocalModelInput"
+                        type="text"
+                        value="Qwen/Qwen3-8B-MLX-4bit"
+                        spellcheck="false"
+                      />
+                    </label>
+                    <details class="translation-advanced-settings">
+                      <summary>Advanced local settings</summary>
+                      <label>
+                        Translation Python Path
+                        <input
+                          id="translationPythonPathInput"
+                          type="text"
+                          placeholder=".venv-translation/bin/python"
+                          spellcheck="false"
+                        />
+                      </label>
+                    </details>
+                  </div>
+                  <div class="api-translation-settings" id="apiTranslationSettings">
+                    <label>
+                      Translation API Provider
+                      <select id="translationApiProviderInput">
+                        <option value="deepseek">DeepSeek</option>
+                        <option value="qwen">通义千问 / Qwen</option>
+                        <option value="openai">ChatGPT / OpenAI</option>
+                        <option value="custom">Custom OpenAI-compatible</option>
+                      </select>
+                    </label>
+                    <span class="translation-provider-hint" id="translationProviderHint">
+                      Base URL and API key are shared with this provider's AI settings.
+                    </span>
+                    <label>
+                      API Base URL
+                      <input
+                        id="translationApiBaseUrlInput"
+                        type="url"
+                        placeholder="https://api.example.com/v1"
+                        spellcheck="false"
+                      />
+                    </label>
+                    <label>
+                      API Key
+                      <input
+                        id="translationApiKeyInput"
+                        type="password"
+                        autocomplete="new-password"
+                        placeholder="Stored securely in macOS Keychain"
+                        spellcheck="false"
+                      />
+                    </label>
+                    <label>
+                      API Model
+                      <input
+                        id="translationApiModelInput"
+                        type="text"
+                        list="translationApiModelOptions"
+                        placeholder="Model ID"
+                        spellcheck="false"
+                      />
+                      <datalist id="translationApiModelOptions"></datalist>
+                    </label>
+                    <details class="translation-advanced-settings">
+                      <summary>Advanced API settings</summary>
+                      <div class="settings-grid">
+                        <label>
+                          Timeout (ms)
+                          <input
+                            id="translationRequestTimeoutInput"
+                            type="number"
+                            min="1000"
+                            step="1000"
+                            value="60000"
+                          />
+                        </label>
+                        <label>
+                          Max retries
+                          <input
+                            id="translationMaxRetriesInput"
+                            type="number"
+                            min="0"
+                            max="10"
+                            step="1"
+                            value="3"
+                          />
+                        </label>
+                      </div>
+                    </details>
+                  </div>
+                  <div class="translation-test-row">
+                    <button class="secondary-button" id="testTranslationConnectionButton" type="button">
+                      Test Translation
+                    </button>
+                    <span class="settings-status" id="translationConnectionStatus"></span>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div class="settings-actions">
+              <button class="secondary-button" id="testConnectionButton" type="button">
+                Test Connection
+              </button>
+              <button class="secondary-button" id="testImageConnectionButton" type="button">
+                Test Image AI
+              </button>
+              <button class="secondary-button" id="saveSettingsButton" type="button">
+                Save
+              </button>
+            </div>
+            <div class="settings-status" id="settingsStatus"></div>
+          </details>
+        </section>
+
+        <section class="report-tabs">
+          <div class="tab-list" role="tablist">
+            <button class="tab-button active" id="summaryTabButton" data-tab="summary" type="button">
+              Summary
+            </button>
+            <button class="tab-button" id="evidenceTabButton" data-tab="evidence" type="button">
+              Evidence
+            </button>
+            <button class="tab-button" id="imageInfoTabButton" data-tab="imageInfo" type="button">
+              Image Info
+            </button>
+            <button class="tab-button" id="videoTranscriptTabButton" data-tab="videoTranscript" type="button">
+              Video transcript
+            </button>
+            <button class="tab-button" id="chineseTranscriptTabButton" data-tab="chineseTranscript" type="button" hidden>
+              Chinese Transcript
+            </button>
+            <button class="tab-button" id="commentsTabButton" data-tab="comments" type="button">
+              Comments
+            </button>
+            <button class="tab-button" id="reportTabButton" data-tab="report" type="button">
+              Full Report
+            </button>
+            <button class="tab-button" id="rawTabButton" data-tab="raw" type="button">
+              Raw Data
+            </button>
+            <button class="tab-button" id="promptTabButton" data-tab="prompt" type="button">
+              Prompt
+            </button>
+            <button class="tab-button" id="manualTabButton" data-tab="manual" type="button">
+              Manual AI Text
+            </button>
+          </div>
+
+        <div class="tab-panel active" id="summaryTab">
+          <dl class="summary-grid">
+            <dt>Title</dt>
+            <dd id="summaryTitle">Unavailable</dd>
+            <dt data-xiaohongshu-summary-only>Author</dt>
+            <dd id="summaryAuthor" data-xiaohongshu-summary-only>Unavailable</dd>
+            <dt data-xiaohongshu-summary-only>Author text</dt>
+            <dd id="summaryAuthorText" data-xiaohongshu-summary-only>Unavailable</dd>
+            <dt>Warnings</dt>
+            <dd id="summaryWarnings">None</dd>
+          </dl>
+        </div>
+
+        <div class="tab-panel" id="evidenceTab">
+          <div class="scroll-block" id="evidenceList">No evidence yet.</div>
+        </div>
+
+        <div class="tab-panel" id="imageInfoTab">
+          <pre class="report-output" id="imageInfoOutput">No image info yet.</pre>
+        </div>
+
+        <div class="tab-panel" id="videoTranscriptTab">
+          <pre class="report-output" id="videoTranscriptOutput">No video transcript yet.</pre>
+        </div>
+
+        <div class="tab-panel" id="chineseTranscriptTab" hidden>
+          <pre class="report-output" id="chineseTranscriptOutput">No Chinese transcript yet.</pre>
+        </div>
+
+        <div class="tab-panel" id="commentsTab">
+          <div class="scroll-block" id="commentsList">No comments yet.</div>
+        </div>
+
+        <div class="tab-panel" id="reportTab">
+          <pre class="report-output" id="reportOutput">No report yet.</pre>
+        </div>
+
+        <div class="tab-panel" id="rawTab">
+          <pre class="report-output" id="rawOutput">{}</pre>
+        </div>
+
+        <div class="tab-panel" id="promptTab">
+          <div class="prompt-editor">
+            <label>
+              <span id="systemPromptLabel">System Prompt</span>
+              <textarea
+                id="systemPromptInput"
+                spellcheck="false"
+              ></textarea>
+            </label>
+            <label>
+              <span id="reportInstructionsLabel">Analysis Instructions</span>
+              <textarea
+                id="reportInstructionsInput"
+                spellcheck="false"
+              ></textarea>
+            </label>
+            <div class="settings-actions">
+              <button class="secondary-button" id="savePromptButton" type="button">
+                Save Prompt
+              </button>
+              <button class="secondary-button" id="resetPromptButton" type="button">
+                Restore Default
+              </button>
+            </div>
+            <div class="settings-status" id="promptStatus"></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="manualTab">
+          <pre class="report-output" id="manualAiTextOutput">No manual AI text yet.</pre>
+        </div>
+        </section>
+
+        <div class="report-actions">
+          <button
+            class="secondary-button"
+            id="copyBilibiliFullTextButton"
+            type="button"
+            hidden
+          >
+            Copy video transcript
+          </button>
+          <button
+            class="secondary-button"
+            id="exportBilibiliTranscriptWordButton"
+            type="button"
+            hidden
+          >
+            Export transcript to Word
+          </button>
+          <button class="secondary-button" id="copyFullReportButton" type="button">
+            Copy Full Report
+          </button>
+          <button class="secondary-button" id="copyManualAiTextButton" type="button">
+            Copy Manual AI Text
+          </button>
+          <button class="secondary-button" id="exportManualAiTextButton" type="button">
+            Export Manual AI Text
+          </button>
+          <button class="secondary-button" id="exportFullReportButton" type="button">
+            Export Full Report
+          </button>
+          <button class="secondary-button" id="retryButton" type="button">
+            Retry Failed Step
+          </button>
+        </div>
+        <div class="cache-actions">
+          <button class="secondary-button" id="clearCacheButton" type="button">
+            Clear Cache
+          </button>
+          <span id="cacheUsageText">Cache used: calculating...</span>
+        </div>
+      </div>
+    </aside>
+
+    <footer class="status-bar browser-ui">
+      <div class="status-indicator">
+        <span class="status-dot"></span>
+        <span id="statusText">准备就绪</span>
+      </div>
+
+      <span>InsightHub v0.6</span>
+    </footer>
+  </main>
+
+  <script src="./src/shared/analysis-status.js"></script>
+  <script src="./renderer.js"></script>
+  <script src="./local-media-renderer.js"></script>
+</body>
+</html>

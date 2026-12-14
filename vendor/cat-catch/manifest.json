@@ -1,0 +1,77 @@
+{
+  "manifest_version": 2,
+  "name": "__MSG_catCatch__",
+  "version": "2.6.3",
+  "description": "__MSG_description__",
+  "default_locale": "en",
+  "homepage_url": "https://github.com/xifangczy/cat-catch",
+  "icons": {
+    "64": "img/icon.png",
+    "128": "img/icon128.png"
+  },
+  "browser_action": {
+    "default_icon": "img/icon.png",
+    "default_title": "__MSG_catCatch__",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "scripts": [
+      "js/function.js",
+      "js/init.js",
+      "js/insighthub-bridge.js",
+      "js/background.js"
+    ],
+    "persistent": true
+  },
+  "permissions": [
+    "tabs",
+    "webRequest",
+    "downloads",
+    "storage",
+    "webNavigation",
+    "alarms",
+    "declarativeNetRequest",
+    "scripting",
+    "*://*/*",
+    "<all_urls>",
+    "http://127.0.0.1:51377/*"
+  ],
+  "commands": {
+    "_execute_browser_action": {},
+    "enable": {
+      "description": "__MSG_pause__ / __MSG_enable__"
+    },
+    "auto_down": {
+      "description": "__MSG_autoDownload__"
+    },
+    "catch": {
+      "description": "__MSG_cacheCapture__"
+    },
+    "m3u8": {
+      "description": "__MSG_m3u8Parser__"
+    },
+    "clear": {
+      "description": "__MSG_clear__"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "js/content-script.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    "catch-script/*"
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}
