@@ -1,6 +1,27 @@
 # InsightHub
 
+面向 macOS 的 Electron 桌面应用，用于提取与整理小红书笔记知识（正文、图片、评论及可选的视频语音转录），并支持 B 站媒体下载与本地/云端 AI 翻译分析。
+
 macOS-first Electron app for extracting Xiaohongshu note knowledge from author text, optional article images, comments, and optional video speech transcripts.
+
+## 快速开始
+
+### 方式一：直接下载安装包（推荐普通用户）
+
+1. 前往 [Releases](https://github.com/ethan19990905-stack/INSIGHTHUB/releases) 页面，下载最新的 `InsightHub-*-arm64.dmg`（适用于 Apple Silicon / M 系列芯片 Mac）。
+2. 双击打开 `.dmg` 文件，将 **InsightHub** 拖入 **应用程序（Applications）** 文件夹。
+3. 从“应用程序”中启动 InsightHub。（首次打开若系统提示“无法验证开发者”，可**右键点击应用 → 打开**，或在 **系统设置 → 隐私与安全性** 中选择仍要打开。）
+
+### 方式二：从源码运行（适合开发者）
+
+```bash
+git clone https://github.com/ethan19990905-stack/INSIGHTHUB.git
+cd INSIGHTHUB
+npm install
+npm start
+```
+
+> **说明**：B 站音视频无损合并（`ffmpeg`）、本地语音转录（SenseVoice / Whisper MLX）及本地 Qwen 翻译等进阶功能需要额外配置，详见下文说明。
 
 ## Quick Start
 
